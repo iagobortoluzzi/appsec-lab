@@ -3,22 +3,31 @@ services:
     image: bkimminich/juice-shop:latest
     container_name: lab-juice-shop
     ports:
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:13000:3000"
     profiles: ["juice"]
 
   dvwa:
     image: vulnerables/web-dvwa:latest
     container_name: lab-dvwa
     ports:
-      - "127.0.0.1:8081:80"
+      - "127.0.0.1:18081:80"
     profiles: ["dvwa"]
 
   webgoat:
     image: webgoat/webgoat:latest
     container_name: lab-webgoat
     ports:
-      - "127.0.0.1:8082:8080"
-      - "127.0.0.1:9090:9090"
+      - "127.0.0.1:18082:8080"
+      - "127.0.0.1:19090:9090"
     environment:
       - TZ=America/Cuiaba
     profiles: ["webgoat"]
+
+  dvga:
+    image: dolevf/dvga:latest
+    container_name: lab-dvga
+    ports:
+      - "127.0.0.1:15013:5013"
+    environment:
+      - WEB_HOST=0.0.0.0
+    profiles: ["dvga"]
